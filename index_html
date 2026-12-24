@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presente de Natal para o Caio 🎄❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fundo com estrelas, neve e luzes natalinas -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <div class="twinkle-layer" aria-hidden="true"></div>
+  <div class="fairy-lights" aria-hidden="true" id="fairyLights"></div>
+
+  <!-- Tela Inicial: Surpresa para Caio -->
+  <section id="welcomeScreen" class="welcome-screen">
+    <div class="welcome-card">
+      <div class="gift-box-wrap" id="giftTrigger" role="button" tabindex="0" aria-label="Abrir presente">
+        <div class="gift-glow"></div>
+        <div class="gift-lid">
+          <div class="gift-bow"></div>
+        </div>
+        <div class="gift-body">
+          <div class="gift-ribbon-v"></div>
+        </div>
+      </div>
+
+      <p class="welcome-quote">
+        "Tem presentes que não cabem em caixas... e esse aqui foi preparado com muito carinho para você. ❤️"
+      </p>
+      <h1 class="welcome-title">Feliz Natal, Caio! 🎄</h1>
+      <button type="button" id="openGiftBtn" class="btn-primary btn-gift">
+        ABRIR MEU PRESENTE 🎁
+      </button>
+    </div>
+  </section>
+
+  <!-- Conteúdo Principal -->
+  <div id="mainApp" class="main-app hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-star">✦</span>
+        <span>Para Caio • por Lili</span>
+      </div>
+      <nav class="nav-links" aria-label="Navegação das seções">
+        <a href="#carta">Carta</a>
+        <a href="#album">Álbum</a>
+        <a href="#foto-ia">Foto IA</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#arvore-lembrancas">Lembranças</a>
+        <a href="#sorrisos">Sorrisos</a>
+        <a href="#playlist">Playlist</a>
+        <a href="#presente-extra">Presente</a>
+        <a href="#desejos">Desejos</a>
+        <a href="#mensagens">Mensagens</a>
+        <a href="#final">Final</a>
+      </nav>
+      <button type="button" id="toggleEditorBtn" class="btn-ghost" title="Personalizar conteúdo">
+        ⚙️ Editar
+      </button>
+    </header>
+
+    <main class="container">
+      <!-- 3. Carta de Natal -->
+      <section id="carta" class="section letter-section">
+        <div class="section-header">
+          <span class="eyebrow">Uma Carta de Natal</span>
+          <h2>Feita à mão em palavras</h2>
+        </div>
+
+        <div class="letter-envelope-controls">
+          <button type="button" id="toggleLetterBtn" class="btn-secondary">
+            Abrir / Dobrar Carta ✉️
+          </button>
+        </div>
+
+        <article id="letterPaper" class="letter-paper open">
+          <div class="letter-seal">Lili ❤️</div>
+          <div id="letterContent" class="letter-body">
+            <p>Caio, neste Natal, eu queria te entregar algo diferente. Não é algo que você possa guardar em uma gaveta ou colocar debaixo da árvore, mas é uma pequena demonstração do carinho que tenho por você.</p>
+            <p>Nossa amizade já tem uma história, lembranças e momentos que, de alguma forma, continuam fazendo parte de mim.</p>
+            <p>Mesmo com o tempo, a distância e as mudanças da vida, existem pessoas que continuam sendo especiais. E você é uma delas.</p>
+            <p>Sou grata por ter você na minha história, pelas conversas, pelas lembranças e por cada sorriso que, mesmo sem perceber, você já me proporcionou.</p>
+            <p>Que seu Natal seja cheio de paz, felicidade, amor e motivos para sorrir. Que Deus cuide de você, ilumine seus caminhos e realize os desejos do seu coração.</p>
+            <p>E nunca se esqueça: você é uma pessoa muito especial para mim.</p>
+            <p class="letter-sign">Com carinho, Lili. ❤️</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- 11. Álbum de Fotografias -->
+      <section id="album" class="section">
+        <div class="section-header">
+          <span class="eyebrow">Nosso Pequeno Álbum de Fotografias 📸</span>
+          <h2 id="albumTitle">Pedacinhos de uma história chamada nós.</h2>
+          <p class="section-subtitle">
+            Passe o mouse para ver o brilho dourado, clique para ampliar em tela cheia ou adicione/edite suas fotos.
+          </p>
+        </div>
+
+        <div class="album-toolbar">
+          <label class="btn-secondary file-label">
+            + Adicionar Foto
+            <input type="file" id="addPhotoInput" accept="image/*" multiple hidden />
+          </label>
+          <button type="button" id="resetPhotosBtn" class="btn-ghost">Restaurar Padrão</button>
+        </div>
+
+        <div id="photoGrid" class="photo-grid"></div>
+      </section>
+
+      <!-- 12. Uma Foto Que Ainda Não Existe -->
+      <section id="foto-ia" class="section ai-photo-section">
+        <div class="section-header">
+          <span class="eyebrow">Uma Foto Que Ainda Não Existe ✨</span>
+          <h2>E se tivéssemos mais uma lembrança juntos?</h2>
+        </div>
+
+        <div class="ai-frame-card">
+          <div class="ai-image-stage" id="aiPhotoStage" title="Clique para ampliar">
+            <img id="aiPhotoImg" src="" alt="Lembrança natalina em IA de Lili e Caio" />
+          </div>
+          <p id="aiPhotoCaption" class="ai-caption">
+            "Uma lembrança inventada pela tecnologia, mas feita com muito carinho. ❤️"
+          </p>
+          <div class="ai-actions">
+            <label class="btn-secondary file-label">
+              Substituir Foto IA
+              <input type="file" id="replaceAiPhotoInput" accept="image/*" hidden />
+            </label>
+            <button type="button" id="copyAiPromptBtn" class="btn-ghost">
+              Copiar Prompt de IA
+            </button>
+          </div>
+          <p class="ai-hint">
+            Dica: use fotos de referência reais de Lili e Caio, preservando rostos, traços, pose natural lado a lado, luzes douradas, árvore de Natal ao fundo e iluminação suave.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. Quiz -->
+      <section id="quiz" class="section">
+        <div class="section-header">
+          <span class="eyebrow">Quiz — Só Nós Dois Entendemos</span>
+          <h2>Teste das nossas lembranças</h2>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-progress">
+            <span id="quizStepText">Pergunta 1 de 5</span>
+            <span id="quizScoreText">Acertos: 0</span>
+          </div>
+          <div id="quizBody"></div>
+        </div>
+
+        <!-- 13. Seção Secreta Desbloqueada Após o Quiz -->
+        <div id="secretMemorySection" class="secret-card hidden">
+          <div class="secret-badge">🔐 Seção Desbloqueada</div>
+          <h3>Caio, você lembra?</h3>
+          <div class="secret-letter">
+            <p>Agora me responde uma coisa, Caio... você também guarda algumas dessas lembranças?</p>
+            <p>Porque, às vezes, eu me pego lembrando de coisas pequenas que talvez tenham passado despercebidas para você, mas que ficaram guardadas comigo.</p>
+            <p>Não sei quantas lembranças ainda vamos construir, mas espero que a vida nos permita viver muitas coisas boas.</p>
+          </div>
+          <button type="button" id="saveSecretBtn" class="btn-primary">
+            GUARDAR ESSA LEMBRANÇA ❤️
+          </button>
+          <p id="secretSavedMsg" class="feedback-msg hidden">
+            "Pronto! Agora essa lembrança também faz parte do nosso Natal."
+          </p>
+        </div>
+      </section>
+
+      <!-- 5. Caixinha de Lembranças (Árvore Interativa) -->
+      <section id="arvore-lembrancas" class="section">
+        <div class="section-header">
+          <span class="eyebrow">Caixinha de Lembranças</span>
+          <h2>Clique nos enfeites da árvore</h2>
+        </div>
+
+        <div class="tree-layout">
+          <div class="interactive-tree" aria-label="Árvore de Natal com enfeites clicáveis">
+            <div class="tree-star">★</div>
+            <div class="tree-layer layer-1"></div>
+            <div class="tree-layer layer-2"></div>
+            <div class="tree-layer layer-3"></div>
+            <div class="tree-trunk"></div>
+
+            <button type="button" class="ornament orn-1" data-ornament="0" aria-label="Enfeite 1: Nossa amizade">1</button>
+            <button type="button" class="ornament orn-2" data-ornament="1" aria-label="Enfeite 2: O vôlei">2</button>
+            <button type="button" class="ornament orn-3" data-ornament="2" aria-label="Enfeite 3: Nosso reencontro">3</button>
+            <button type="button" class="ornament orn-4" data-ornament="3" aria-label="Enfeite 4: Seu aniversário">4</button>
+          </div>
+
+          <div class="ornament-panel">
+            <span class="ornament-tag" id="ornamentTag">Enfeite 1 — Nossa amizade</span>
+            <p id="ornamentText" class="ornament-quote">
+              "Algumas pessoas chegam à nossa vida e acabam permanecendo nas lembranças por muito mais tempo do que imaginamos."
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Frases para Melhorar Seu Dia -->
+      <section id="sorrisos" class="section">
+        <div class="section-header">
+          <span class="eyebrow">Frases para Melhorar Seu Dia</span>
+          <h2>Máquina de mensagens natalinas</h2>
+        </div>
+
+        <div class="smile-machine">
+          <p id="smileQuote" class="smile-quote">
+            "Ei, você! Não se esqueça de que é muito especial."
+          </p>
+          <button type="button" id="smileBtn" class="btn-primary">
+            PRECISO DE UM SORRISO
+          </button>
+        </div>
+      </section>
+
+      <!-- 7. Playlist -->
+      <section id="playlist" class="section">
+        <div class="section-header">
+          <span class="eyebrow">Playlist — Músicas que Me Lembram Você</span>
+          <h2>Se nossa história tivesse uma trilha sonora...</h2>
+        </div>
+
+        <div id="playlistGrid" class="playlist-grid"></div>
+        <p class="playlist-caption">
+          "Algumas músicas têm o poder de fazer a gente lembrar de pessoas, momentos e sentimentos que nem sempre conseguimos explicar."
+        </p>
+      </section>
+
+      <!-- 8. Um Presente Especial -->
+      <section id="presente-extra" class="section">
+        <div class="section-header">
+          <span class="eyebrow">Um Presente Especial</span>
+          <h2>Caio, ainda tem mais uma coisinha...</h2>
+        </div>
+
+        <div class="special-gift-box">
+          <button type="button" id="specialGiftBtn" class="btn-secondary">
+            Abrir Surpresa Extra 🎀
+          </button>
+          <div id="specialGiftMessage" class="special-gift-reveal hidden">
+            <p>"Se eu pudesse pedir uma coisa para este Natal, seria que a vida nos proporcionasse mais momentos bons, mais conversas, mais risadas e novas lembranças.</p>
+            <p>Não precisamos saber o que o futuro reserva. Só quero que você saiba que torço muito por você e pela sua felicidade."</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Árvore dos Desejos -->
+      <section id="desejos" class="section">
+        <div class="section-header">
+          <span class="eyebrow">Árvore dos Desejos</span>
+          <h2>Cada estrela é um desejo para você</h2>
+        </div>
+
+        <div id="wishesGrid" class="wishes-grid"></div>
+      </section>
+
+      <!-- 15, 16, 17, 18. Cantinho de Mensagens + Área Privada da Lili -->
+      <section id="mensagens" class="section">
+        <div class="section-header">
+          <span class="eyebrow">Nosso Cantinho de Mensagens 💌</span>
+          <h2>Agora é sua vez, Caio...</h2>
+          <p class="section-subtitle">
+            "Eu preparei tantas palavras para você... mas também quero saber o que você gostaria de me dizer."
+          </p>
+        </div>
+
+        <div class="messaging-layout">
+          <!-- Envio do Caio -->
+          <form id="caioMessageForm" class="message-card">
+            <div class="envelope-anim" id="envelopeAnim" aria-hidden="true">✉️</div>
+            <label for="caioNameInput">Seu nome (opcional)</label>
+            <input type="text" id="caioNameInput" placeholder="Caio" maxlength="60" />
+
+            <label for="caioTextInput">Sua mensagem para Lili</label>
+            <textarea
+              id="caioTextInput"
+              rows="4"
+              placeholder="Escreva aqui o que você gostaria de me dizer..."
+              required
+            ></textarea>
+
+            <button type="submit" id="sendCaioMsgBtn" class="btn-primary">
+              Enviar com carinho ❤️
+            </button>
+            <p id="caioSendStatus" class="feedback-msg hidden"></p>
+          </form>
+
+          <!-- Área Privada da Lili (Caixinha de Respostas + Conversa) -->
+          <div class="message-card private-box">
+            <div class="private-header">
+              <h3>Caixinha de Respostas — Lili Recebe ❤️</h3>
+              <span id="backendStatusBadge" class="status-badge">Modo Local (Preview)</span>
+            </div>
+
+            <div id="liliAuthBox" class="lili-auth">
+              <p class="muted-text">
+                Área protegida por senha para Lili ler o histórico, responder e conversar em tempo real.
+              </p>
+              <div class="auth-row">
+                <input type="password" id="liliPassInput" placeholder="Senha da Lili (padrão: lili2026)" />
+                <button type="button" id="liliUnlockBtn" class="btn-secondary">Entrar</button>
+              </div>
+              <p id="liliAuthError" class="error-msg hidden"></p>
+            </div>
+
+            <div id="liliInboxPanel" class="hidden">
+              <div class="inbox-toolbar">
+                <span id="unreadCountBadge" class="unread-pill">0 novas</span>
+                <button type="button" id="liliLockBtn" class="btn-ghost">Sair</button>
+              </div>
+
+              <div id="conversationThread" class="conversation-thread"></div>
+
+              <form id="liliReplyForm" class="reply-form">
+                <input
+                  type="text"
+                  id="liliReplyInput"
+                  placeholder="Responder como Lili..."
+                  required
+                />
+                <button type="submit" class="btn-primary">Responder 💌</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Final -->
+      <section id="final" class="section final-section">
+        <div class="final-sky">
+          <div class="final-tree">
+            <div class="tree-star">★</div>
+            <div class="tree-layer layer-1 lit"></div>
+            <div class="tree-layer layer-2 lit"></div>
+            <div class="tree-layer layer-3 lit"></div>
+            <div class="tree-trunk"></div>
+          </div>
+
+          <div id="finalMessageBox" class="final-message"></div>
+
+          <button type="button" id="replayFinalBtn" class="btn-primary">
+            LER NOVAMENTE ❤️
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Lightbox para tela cheia -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Visualização de foto">
+    <button type="button" id="closeLightboxBtn" class="lightbox-close" aria-label="Fechar">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxCaption" class="lightbox-caption"></p>
+  </div>
+
+  <!-- Painel Simples de Personalização (Sem Programar) -->
+  <aside id="editorDrawer" class="editor-drawer hidden" aria-label="Painel de personalização">
+    <div class="editor-head">
+      <h3>Personalizar Site</h3>
+      <button type="button" id="closeEditorBtn" class="btn-ghost">✕</button>
+    </div>
+
+    <div class="editor-tabs">
+      <button type="button" class="tab-btn active" data-tab="texts">Textos</button>
+      <button type="button" class="tab-btn" data-tab="cloud">Firebase / Supabase</button>
+    </div>
+
+    <div id="tabTexts" class="tab-panel">
+      <label for="editWelcomeTitle">Título Inicial</label>
+      <input type="text" id="editWelcomeTitle" />
+
+      <label for="editLetterText">Carta de Natal</label>
+      <textarea id="editLetterText" rows="8"></textarea>
+
+      <label for="editAiCaption">Legenda da Foto IA</label>
+      <input type="text" id="editAiCaption" />
+
+      <label for="editLiliPass">Senha Privada da Lili</label>
+      <input type="text" id="editLiliPass" />
+
+      <div class="editor-actions">
+        <button type="button" id="saveCustomizationsBtn" class="btn-primary">Salvar Alterações</button>
+        <button type="button" id="exportConfigBtn" class="btn-secondary">Exportar JSON</button>
+      </div>
+    </div>
+
+    <div id="tabCloud" class="tab-panel hidden">
+      <p class="muted-text">
+        Configure Firebase Realtime/Firestore ou Supabase para salvar mensagens permanentemente entre celulares e dispositivos.
+      </p>
+
+      <label for="cloudProviderSelect">Provedor</label>
+      <select id="cloudProviderSelect">
+        <option value="local">Local (navegador)</option>
+        <option value="firebase">Firebase (REST / SDK)</option>
+        <option value="supabase">Supabase</option>
+      </select>
+
+      <label for="supabaseUrlInput">Supabase URL</label>
+      <input type="text" id="supabaseUrlInput" placeholder="https://xxxx.supabase.co" />
+
+      <label for="supabaseKeyInput">Supabase Anon Key</label>
+      <input type="text" id="supabaseKeyInput" placeholder="eyJ..." />
+
+      <label for="firebaseDbUrlInput">Firebase Database URL</label>
+      <input type="text" id="firebaseDbUrlInput" placeholder="https://seu-projeto-default-rtdb.firebaseio.com" />
+
+      <div class="editor-actions">
+        <button type="button" id="saveCloudBtn" class="btn-primary">Conectar Banco</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
